@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>경기 5개시 어린이 체험 Top 10 (8세 참여 가능)</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#1f2733; --sub:#5b6675;
+    --line:#e7ebf3; --brand:#3a6df0; --brand2:#6b8cff;
+    --p1:#16a34a; --p1bg:#e7f7ee; --p2:#2563eb; --p2bg:#e8f0ff;
+    --p3:#d97706; --p3bg:#fdf0db; --p4:#7c3aed; --p4bg:#f0e9ff;
+    --shadow:0 6px 22px rgba(30,50,90,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1060px;margin:0 auto;padding:28px 18px 80px}
+  header.hero{position:relative;background:linear-gradient(135deg,#3a6df0,#6b8cff);color:#fff;border-radius:20px;
+    padding:30px 28px;box-shadow:var(--shadow)}
+  header.hero h1{margin:0 0 8px;font-size:26px;letter-spacing:-.5px;padding-right:118px}
+  .refresh-btn{position:absolute;top:20px;right:20px;display:inline-flex;align-items:center;gap:7px;
+    background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;
+    padding:9px 15px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+    transition:background .15s,transform .15s,box-shadow .15s}
+  .refresh-btn:hover{background:rgba(255,255,255,.30);transform:translateY(-1px);box-shadow:0 5px 16px rgba(0,0,0,.18)}
+  .refresh-btn:active{transform:translateY(0)}
+  .refresh-btn svg{width:15px;height:15px;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+  .refresh-btn.spin svg{transform:rotate(360deg)}
+  @media(max-width:560px){
+    .refresh-btn{top:14px;right:14px;padding:8px;gap:0}
+    .refresh-btn .label{display:none}
+    header.hero h1{padding-right:46px}
+  }
+  header.hero p{margin:4px 0;opacity:.95;font-size:14px}
+  .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .pill{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+    padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:600}
+  .role{margin-top:14px;font-size:13px;background:rgba(255,255,255,.12);
+    border-left:3px solid #fff;padding:8px 12px;border-radius:8px}
+
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+  .lg{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:8px 12px;font-size:12.5px;box-shadow:var(--shadow)}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 8px}
+  .chip{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--sub);
+    padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;transition:.15s}
+  .chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .count{margin-left:auto;font-size:12.5px;color:var(--sub)}
+
+  h2.section{font-size:19px;margin:34px 0 6px;letter-spacing:-.3px;display:flex;align-items:center;gap:9px}
+  h2.section .bar{width:5px;height:20px;border-radius:3px;background:var(--brand)}
+  h2.section small{font-size:12.5px;font-weight:500;color:var(--sub)}
+  .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;
+    box-shadow:var(--shadow);display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start;
+    transition:transform .12s ease, box-shadow .12s ease}
+  .card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(30,50,90,.13)}
+  .rank{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#eef3ff,#dfe8ff);
+    color:#2c4cc0;font-weight:800}
+  .rank.r2{background:linear-gradient(135deg,#e8f0ff,#d6e4ff);color:#2563eb}
+  .rank.r3{background:linear-gradient(135deg,#fdf0db,#fbe3bd);color:#b9700e}
+  .rank.r4{background:linear-gradient(135deg,#f0e9ff,#e2d4ff);color:#7c3aed}
+  .rank .n{font-size:24px;line-height:1}
+  .rank .t{font-size:10px;letter-spacing:1px;opacity:.7;margin-top:2px}
+  .body h3{margin:0 0 6px;font-size:17px;letter-spacing:-.3px}
+  .body .summary{margin:0 0 10px;color:var(--sub);font-size:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+  .tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;background:#f1f4fa;color:#465061}
+  .tag.city{background:#f3f0ff;color:#6d4ad1}
+  .tag.age{background:#eefaf2;color:#1f8a4d}
+  .tag.date{background:#fff5e9;color:#b9700e}
+  .prio{font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px}
+  .p1{background:var(--p1bg);color:var(--p1)} .p2{background:var(--p2bg);color:var(--p2)}
+  .p3{background:var(--p3bg);color:var(--p3)} .p4{background:var(--p4bg);color:var(--p4)}
+  .src{margin-top:10px;font-size:12.5px}
+  .src a{color:var(--brand);text-decoration:none;font-weight:600}
+  .src a:hover{text-decoration:underline}
+  .empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:18px 20px;
+    color:var(--sub);font-size:13.5px;text-align:center}
+
+  .sharebox{margin-top:14px;background:#10243f;border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+  .sharebox .hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .sharebox h3{color:#fff;margin:0;font-size:15px}
+  .sharebox button{margin-left:auto;background:#3a6df0;color:#fff;border:0;border-radius:9px;
+    padding:8px 14px;font-size:12.5px;font-weight:700;cursor:pointer}
+  .sharebox button:hover{background:#2c5be0}
+  .sharebox textarea{width:100%;height:240px;border:0;border-radius:10px;padding:14px;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;resize:vertical;
+    background:#f7f9fc;color:#1f2733}
+
+  section.notes{margin-top:34px;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:22px 24px;box-shadow:var(--shadow)}
+  section.notes h2{margin:0 0 12px;font-size:17px}
+  section.notes h3{margin:18px 0 6px;font-size:14px;color:var(--brand)}
+  section.notes ul{margin:6px 0;padding-left:18px}
+  section.notes li{font-size:13.5px;color:var(--sub);margin:4px 0}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#f6f8fd;font-size:12.5px;color:var(--sub)}
+  .ok{color:var(--p1);font-weight:700}.no{color:#c0392b;font-weight:700}
+  footer{margin-top:26px;text-align:center;color:var(--sub);font-size:12px}
+  @media(max-width:560px){
+    .card{grid-template-columns:52px 1fr;gap:12px;padding:16px}
+    .rank{width:52px;height:52px} .rank .n{font-size:20px}
+    header.hero h1{font-size:21px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <button class="refresh-btn" id="refreshBtn" onclick="doRefresh()" title="새로고침" aria-label="새로고침">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>
+      </svg>
+      <span class="label">새로고침</span>
+    </button>
+    <h1>🎈 경기 5개시 어린이 체험 Top 10</h1>
+    <p>최근 1개월 내 등록 · <b>만 8세 어린이 참여 가능</b> 체험 프로그램</p>
+    <p>시흥 · 수원 · 용인 · 안양 · 안산 통합예약 사이트 수집</p>
+    <div class="meta-row">
+      <span class="pill">📅 수집 기준일 2026-06-17</span>
+      <span class="pill">🗂️ 대상기간 2026-05-17 ~ 06-17</span>
+      <span class="pill">🏙️ 5개시 10개 예약사이트</span>
+    </div>
+    <div class="role">👨‍👩‍👧 <b>내 역할</b> : 6~8세 어린이 체험 정보를 부모님에게 전파</div>
+  </header>
+
+  <div class="legend">
+    <div class="lg"><span class="dot" style="background:var(--p1)"></span> 1순위 · 6세 &amp; 8세 동시 가능</div>
+    <div class="lg"><span class="dot" style="background:var(--p2)"></span> 2순위 · 8세만 가능</div>
+    <div class="lg"><span class="dot" style="background:var(--p3)"></span> 3순위 · 6세만 가능</div>
+    <div class="lg"><span class="dot" style="background:var(--p4)"></span> 4순위 · 8~10세 가능</div>
+  </div>
+
+  <div class="controls" id="filters">
+    <span class="chip active" data-city="all">전체</span>
+    <span class="chip" data-city="시흥시">시흥시</span>
+    <span class="chip" data-city="수원시">수원시</span>
+    <span class="chip" data-city="용인시">용인시</span>
+    <span class="chip" data-city="안양시">안양시</span>
+    <span class="chip" data-city="안산시">안산시</span>
+    <span class="count" id="count"></span>
+  </div>
+
+  <h2 class="section"><span class="bar"></span>🏆 Top 10 <small>(전부 1순위 · 6세&amp;8세 동시 가능)</small></h2>
+  <div class="grid" id="gridTop"></div>
+
+  <h2 class="section"><span class="bar" style="background:var(--p2)"></span>➕ 2~4순위 확장 후보 <small>(8세만 / 6세만 / 8~10세)</small></h2>
+  <div class="grid" id="gridMore"></div>
+
+  <!-- 공유용 텍스트 -->
+  <h2 class="section"><span class="bar" style="background:#10243f"></span>💬 부모님 공유용 (카카오톡/문자)</h2>
+  <div class="sharebox">
+    <div class="hd">
+      <h3>아래 내용을 그대로 복사해서 보내세요</h3>
+      <button onclick="copyShare()">📋 복사하기</button>
+    </div>
+    <textarea id="shareText" readonly></textarea>
+  </div>
+
+  <section class="notes">
+    <h2>📋 선정 기준 &amp; 수집 방법</h2>
+
+    <h3>가중치(우선순위) 기준</h3>
+    <ul>
+      <li><b>1순위</b> — 6세와 8세가 <b>동시</b> 수강 가능 (대상: 유아+어린이 / 가족 / 제한없음 / 6~10세 / 만 13세 이하 등 6·8세 모두 포함)</li>
+      <li><b>2순위</b> — 8세만 가능 (대상: 어린이·초등 단독 등 미취학 6세 제외)</li>
+      <li><b>3순위</b> — 6세만 가능 (대상: 유아 단독 / 미취학)</li>
+      <li><b>4순위</b> — 8~10세 가능 (8세 포함하되 6세 제외)</li>
+    </ul>
+    <p style="font-size:13px;color:var(--sub)">※ Top 10은 우선순위가 높은 순으로 선정했습니다. 1순위 후보가 10건 이상이어서 <b>Top 10은 전부 1순위</b>이며, 같은 1순위 내에서는 <b>개인(가족) 참여 적합성 · 최신성 · 도시 다양성</b> 순으로 배열했습니다. 그 아래 <b>2~4순위 확장 후보</b>를 별도로 정리했습니다.</p>
+
+    <h3>대상 연령 판정 규칙(태그 기반)</h3>
+    <table>
+      <tr><th>사이트 표기</th><th>6세</th><th>8세</th><th>판정</th></tr>
+      <tr><td>유아 + 어린이 / 가족 / 제한없음</td><td class="ok">○</td><td class="ok">○</td><td>1순위</td></tr>
+      <tr><td>어린이(초등) 단독 / 초1~6</td><td class="no">×</td><td class="ok">○</td><td>2순위</td></tr>
+      <tr><td>유아 단독 / 만3세~미취학</td><td class="ok">○</td><td class="no">×</td><td>3순위</td></tr>
+      <tr><td>8~10세 / 초2~4 등</td><td class="no">×</td><td class="ok">○</td><td>4순위</td></tr>
+    </table>
+
+    <h3>수집 사이트 (엑셀 원본 10개)</h3>
+    <ul>
+      <li>✅ <b>수원시박물관 통합예약</b> — 유아/어린이/가족 태그·신청기간 명확</li>
+      <li>✅ <b>용인시 통합예약</b> — "6~10세", "만13세 이하" 등 연령 명시</li>
+      <li>✅ <b>안산시 통합예약</b> — 유아/어린이 태그·접수기간 명확</li>
+      <li>✅ <b>시흥시 통합예약플랫폼 '시소'</b> — 구 포털 폐지 후 이전, 가족 체험 위주</li>
+      <li>✅ <b>안양시 산림복지예약</b> — 유아숲체험 '숲에서 놀자'(만3세~미취학=3순위), 숲해설/산림치유/목공체험(가족·일반)</li>
+      <li>ℹ️ 그 외(수원 청소년청년재단, 용인 토마야놀자, 안산 재난체험장, 시흥 어린이안전체험관)는 시설·단체 예약 중심으로 개별 게시 프로그램 확인 제한</li>
+    </ul>
+
+    <h3>⚠️ 확인 안내</h3>
+    <ul>
+      <li>모든 항목은 <b>2026-06-17 기준 각 예약사이트 노출 정보</b>입니다. 마감·일정·정확한 모집연령은 <b>반드시 예약사이트 상세페이지에서 최종 확인</b> 후 신청하세요.</li>
+      <li>"가족/제한없음" 표기는 보호자 동반 시 전 연령 참여를 의미하나, 프로그램별 권장연령이 별도 있을 수 있습니다.</li>
+      <li>일부 프로그램은 선착순·추첨이며 단체(보육기관) 전용 회차가 섞여 있어 <b>개인/가족 회차</b> 여부를 확인하세요.</li>
+      <li><b>4순위(8~10세, 6세 제외)</b>에 정확히 해당하는 신규 프로그램은 이번 수집 범위(최근 1개월)에서 확인되지 않았습니다.</li>
+    </ul>
+  </section>
+
+  <footer>© 2026 경기 5개시 어린이 체험 정보 · 부모 전파용 자료 · 데이터 출처: 각 시 통합예약 사이트</footer>
+</div>
+
+<script>
+const TOP10 = [
+  { rank:1, prio:1, city:"수원시", title:"자연과 놀아요 (6/20)",
+    summary:"자연물을 활용한 오감 놀이·만들기 주말 교육. 광교박물관에서 진행하는 유아·어린이 대상 체험.",
+    age:"유아·어린이 (6·8세 동시)", date:"신청 2026.6.8~ · 접수중",
+    place:"수원광교박물관", site:"수원시박물관 통합예약시스템", url:"https://rmuseum.suwon.go.kr/" },
+  { rank:2, prio:1, city:"용인시", title:"2026년 6월 생태체험프로그램 [주말]",
+    summary:"용인중앙공원에서 토·일 개인신청으로 진행하는 6~10세 대상 공원 생태 관찰·체험.",
+    age:"6~10세 (6·8세 동시)", date:"운영 2026.6.6~6.28",
+    place:"용인중앙공원", site:"용인시 통합예약시스템", url:"https://resve.yongin.go.kr/" },
+  { rank:3, prio:1, city:"안산시", title:"와~상상나라 어린이 스포츠존 (7월)",
+    summary:"유아·어린이가 몸으로 즐기는 실내 스포츠·신체활동 체험 공간. 무료·선착순.",
+    age:"유아·어린이 (6·8세 동시)", date:"접수 2026.6.1~",
+    place:"안산도시공사 상상나라", site:"안산시 통합예약시스템", url:"https://reserve.ansan.go.kr/" },
+  { rank:4, prio:1, city:"시흥시", title:"천문관·천문대 일반 관측 프로그램 (별자리/태양)",
+    summary:"가족 단위로 망원경을 통해 야간 별자리·주간 태양을 관측하는 천체 체험.",
+    age:"가족 (전 연령·6·8세 동시)", date:"운영 2026.6.10~ · 접수중",
+    place:"시흥시 농업기술센터 천문관", site:"시흥시 통합예약플랫폼 '시소'", url:"https://share.siheung.go.kr/" },
+  { rank:5, prio:1, city:"수원시", title:"박물관 옆 역사문화 탐방 (6월) - 물 탐방길",
+    summary:"수원화성 일대를 걸으며 즐기는 어린이·가족 대상 역사문화 탐방 프로그램.",
+    age:"유아·어린이·가족 (6·8세 동시)", date:"신청 2026.6.5~ · 접수중",
+    place:"수원화성박물관", site:"수원시박물관 통합예약시스템", url:"https://rmuseum.suwon.go.kr/" },
+  { rank:6, prio:1, city:"용인시", title:"토요가족프로그램 [기후탐험대 : 기후변화의 단서를 찾아라]",
+    summary:"가족이 함께 기후변화를 단서로 탐구하는 토요 체험형 환경교육.",
+    age:"어린이 만 13세 이하 (6·8세 동시)", date:"운영 2026.6.20",
+    place:"기후변화체험교육센터", site:"용인시 통합예약시스템", url:"https://resve.yongin.go.kr/" },
+  { rank:7, prio:1, city:"안산시", title:"상록어린이도서관 별동 그림책놀이터 (개인, 7월)",
+    summary:"유아·어린이가 그림책과 함께 노는 독서·놀이 융합 체험. 개인 신청 회차.",
+    age:"유아·어린이 (6·8세 동시)", date:"접수 2026.6.1~",
+    place:"감골도서관", site:"안산시 통합예약시스템", url:"https://reserve.ansan.go.kr/" },
+  { rank:8, prio:1, city:"시흥시", title:"(가족) 옥구누리 숲체험",
+    summary:"가족 단위로 옥구공원 숲을 거닐며 즐기는 생태 숲체험·해설. 무료.",
+    age:"가족 (전 연령·6·8세 동시)", date:"접수중",
+    place:"시흥시 산림복지센터", site:"시흥시 통합예약플랫폼 '시소'", url:"https://share.siheung.go.kr/" },
+  { rank:9, prio:1, city:"안산시", title:"안산플러스에너지센터 드론체험 (6월 3·4주)",
+    summary:"드론을 직접 조종하며 신재생에너지를 배우는 체험. 무료·선착순.",
+    age:"제한없음 (전 연령·6·8세 동시)", date:"접수 2026.6.12~6.27",
+    place:"안산플러스에너지센터", site:"안산시 통합예약시스템", url:"https://reserve.ansan.go.kr/" },
+  { rank:10, prio:1, city:"안산시", title:"와~상상나라 어린이 상상스페이스 (7월)",
+    summary:"유아·어린이의 창의·상상력을 자극하는 놀이형 체험 공간. 무료·선착순.",
+    age:"유아·어린이 (6·8세 동시)", date:"접수 2026.6.1~",
+    place:"안산도시공사 상상나라", site:"안산시 통합예약시스템", url:"https://reserve.ansan.go.kr/" },
+];
+
+const MORE = [
+  // ── 2순위 (8세만 가능) ──
+  { prio:2, city:"안산시", title:"2026 토요 키즈시네마 (초1~6, 대기자 추가모집)",
+    summary:"초등 1~6학년 대상 토요 영화 상영·문화 체험. (초1~2 = 8세 가능, 미취학 6세 제외)",
+    age:"어린이 초1~6", date:"접수 2026.6.10~7.16",
+    place:"안산시", site:"안산시 통합예약시스템", url:"https://reserve.ansan.go.kr/" },
+  { prio:2, city:"수원시", title:"도란도란 민화교실 (어린이 주말교육)",
+    summary:"수원박물관 어린이 대상 전통 민화 그리기 주말 교육.",
+    age:"어린이(초등)", date:"신청 2026.6.1~",
+    place:"수원박물관", site:"수원시박물관 통합예약시스템", url:"https://rmuseum.suwon.go.kr/" },
+  { prio:2, city:"수원시", title:"박물관 탐구생활 (7/4)",
+    summary:"수원광교박물관 어린이 대상 박물관 탐구·체험 주말 교육.",
+    age:"어린이(초등)", date:"신청 2026.6.22~",
+    place:"수원광교박물관", site:"수원시박물관 통합예약시스템", url:"https://rmuseum.suwon.go.kr/" },
+  { prio:2, city:"수원시", title:"어린이 보훈교육 '우리가 기억하는 현충일'",
+    summary:"수원박물관 어린이 대상 보훈·역사 체험 교육.",
+    age:"어린이(초등)", date:"신청 2026.5.26~",
+    place:"수원박물관", site:"수원시박물관 통합예약시스템", url:"https://rmuseum.suwon.go.kr/" },
+  { prio:2, city:"안산시", title:"안산산업역사박물관 VR&콘솔게임 체험 (7월)",
+    summary:"VR·콘솔게임으로 즐기는 실내 디지털 체험. 무료·선착순. (어린이·청소년·성인)",
+    age:"어린이·청소년·성인", date:"접수 2026.6.10~",
+    place:"안산산업역사박물관", site:"안산시 통합예약시스템", url:"https://reserve.ansan.go.kr/" },
+
+  // ── 3순위 (6세만 가능) ──
+  { prio:3, city:"안양시", title:"유아숲체험 '숲에서 놀자' - 6월 「나무에는 누가 살까?」",
+    summary:"만안구 유아숲체험원에서 진행하는 사계절 맞춤형 유아 숲 놀이. 무료. (만3세~미취학)",
+    age:"만3세~미취학 유아", date:"운영 ~2026.11.30 · 매달 20일 예약",
+    place:"만안구 유아숲체험원", site:"안양시 산림복지예약", url:"https://www.anyang.go.kr/reserve/sub.do?key=3775" },
+  { prio:3, city:"안산시", title:"어린이 농장 체험 프로그램 (단체)",
+    summary:"농업기술지원과 운영 유아 대상 농장 수확·생태 체험. (보육기관 단체)",
+    age:"유아", date:"체험 2026.6.11~11.12",
+    place:"안산시 농업기술지원과", site:"안산시 통합예약시스템", url:"https://reserve.ansan.go.kr/" },
+  { prio:3, city:"용인시", title:"예절교육관 '유치원·어린이집 예절교육' (단체)",
+    summary:"유아 대상 한국 전통 예절·문화 체험. (유치원·어린이집 단체)",
+    age:"유아", date:"운영 ~2026.11.30",
+    place:"용인 예절교육관", site:"용인시 통합예약시스템", url:"https://resve.yongin.go.kr/" },
+];
+
+const PRIO_LABEL = {1:"1순위",2:"2순위",3:"3순위",4:"4순위"};
+const PRIO_NOTE = {1:"6&8세",2:"8세만",3:"6세만",4:"8~10세"};
+const gridTop = document.getElementById('gridTop');
+const gridMore = document.getElementById('gridMore');
+const countEl = document.getElementById('count');
+
+function cardHTML(d, showRank){
+  const rk = showRank
+    ? `<div class="rank"><span class="n">${d.rank}</span><span class="t">RANK</span></div>`
+    : `<div class="rank r${d.prio}"><span class="n">${d.prio}</span><span class="t">순위</span></div>`;
+  return `
+    <article class="card">
+      ${rk}
+      <div class="body">
+        <h3>${d.title}</h3>
+        <p class="summary">${d.summary}</p>
+        <div class="tags">
+          <span class="prio p${d.prio}">${PRIO_LABEL[d.prio]} · ${PRIO_NOTE[d.prio]}</span>
+          <span class="tag city">🏙️ ${d.city}</span>
+          <span class="tag age">👧 ${d.age}</span>
+          <span class="tag date">🗓️ ${d.date}</span>
+        </div>
+        <div class="src">📍 ${d.place} · 예약사이트 :
+          <a href="${d.url}" target="_blank" rel="noopener">${d.site} ↗</a>
+        </div>
+      </div>
+    </article>`;
+}
+
+function render(city){
+  const top = TOP10.filter(d => city==="all" || d.city===city);
+  const more = MORE.filter(d => city==="all" || d.city===city);
+  gridTop.innerHTML = top.length ? top.map(d=>cardHTML(d,true)).join('')
+    : `<div class="empty">${city} 의 1순위(6&amp;8세 동시) Top 10 항목은 없습니다.</div>`;
+  gridMore.innerHTML = more.length ? more.map(d=>cardHTML(d,false)).join('')
+    : `<div class="empty">${city} 의 2~4순위 확장 후보는 없습니다.</div>`;
+  countEl.textContent = `Top10 ${top.length}건 · 확장 ${more.length}건`;
+}
+
+document.getElementById('filters').addEventListener('click', e=>{
+  const chip = e.target.closest('.chip'); if(!chip) return;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  chip.classList.add('active');
+  render(chip.dataset.city);
+});
+
+// ── 공유용 텍스트 생성 ──
+function buildShare(){
+  let s = "🎈 경기 5개시 어린이 체험 추천 (8세 참여 가능)\n";
+  s += "📅 2026-06-17 기준 · 최근 1개월 등록\n";
+  s += "──────────────────\n";
+  s += "[Top 10 · 6세&8세 모두 OK]\n";
+  TOP10.forEach(d=>{
+    s += `${d.rank}. ${d.title}\n   - ${d.summary.replace(/\s+/g,' ').slice(0,46)}…\n   - 👧 ${d.age} / 🏙️ ${d.city}\n   - 예약: ${d.site}\n`;
+  });
+  s += "──────────────────\n";
+  s += "[추가 후보]\n";
+  MORE.forEach(d=>{
+    s += `· (${PRIO_LABEL[d.prio]}/${PRIO_NOTE[d.prio]}) ${d.title} - ${d.city} / ${d.site}\n`;
+  });
+  s += "──────────────────\n";
+  s += "※ 마감·정확한 연령은 각 예약사이트에서 최종 확인하세요.";
+  return s;
+}
+document.getElementById('shareText').value = buildShare();
+function copyShare(){
+  const ta = document.getElementById('shareText');
+  ta.select(); ta.setSelectionRange(0,99999);
+  navigator.clipboard.writeText(ta.value).then(()=>{
+    const b=document.querySelector('.sharebox button'); const o=b.textContent;
+    b.textContent="✅ 복사됨!"; setTimeout(()=>b.textContent=o,1500);
+  }).catch(()=>{ document.execCommand('copy'); });
+}
+
+render('all');
+
+// ── 새로고침 버튼: 아이콘 회전 후 페이지 새로고침 ──
+function doRefresh(){
+  const btn = document.getElementById('refreshBtn');
+  btn.classList.add('spin');
+  setTimeout(()=>location.reload(), 600);
+}
+</script>
+</body>
+</html>
